@@ -44,30 +44,48 @@ const allTags = Array.from(tagSet);
 			</nav>
 			<div class="card-grid" id="card-grid">
 				{
-					posts.map((post, idx) => (
-						<div class="card" data-tags={(post.data.tags || []).join(',')}>
-							{post.data.heroImage && (
-								<a href={`/blog/${post.id}/`}>
-									<img src={post.data.heroImage.src} alt={post.data.title} />
-								</a>
-							)}
-							<div class="card-title">
-								<a href={`/blog/${post.id}/`}>{post.data.title}</a>
-							</div>
-							<div class="card-tags">
-								{post.data.tags && post.data.tags.length > 0 ? (
-									post.data.tags.map((tag, index) => (
-										<>
-											{index > 0 && ' - '}
-											<a href="#">{tag}</a>
-										</>
-									))
-								) : (
-									post.data.description
+					posts.map((post) => {
+						const postUrl = post.data.externalUrl ?? `/blog/${post.id}/`;
+						const isExternal = Boolean(post.data.externalUrl);
+						return (
+							<div class="card" data-tags={(post.data.tags || []).join(',')}>
+								{post.data.heroImage && (
+									<a
+										href={postUrl}
+										target={isExternal ? '_blank' : undefined}
+										rel={isExternal ? 'noopener noreferrer' : undefined}
+									>
+										<img
+											src={post.data.heroImage.src}
+											alt={post.data.title}
+											style={post.data.heroImageFit ? `object-fit: ${post.data.heroImageFit};` : undefined}
+										/>
+									</a>
 								)}
+								<div class="card-title">
+									<a
+										href={postUrl}
+										target={isExternal ? '_blank' : undefined}
+										rel={isExternal ? 'noopener noreferrer' : undefined}
+									>
+										{post.data.title}
+									</a>
+								</div>
+								<div class="card-tags">
+									{post.data.tags && post.data.tags.length > 0 ? (
+										post.data.tags.map((tag, index) => (
+											<>
+												{index > 0 && ' - '}
+												<a href="#">{tag}</a>
+											</>
+										))
+									) : (
+										post.data.description
+									)}
+								</div>
 							</div>
-						</div>
-					))
+						);
+					})
 				}
 			</div>
 			<script type="module">
